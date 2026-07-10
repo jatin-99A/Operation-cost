@@ -7,9 +7,7 @@ function requireEnv(key: string) {
 }
 
 const env = {
-    DATABASE_URL: requireEnv('DATABASE_URL'),
-    COMPANY_PHONE_NUMBER: requireEnv('COMPANY_PHONE_NUMBER'),
-    COMPANY_MAIL: requireEnv('COMPANY_MAIL'),
+    DATABASE_URL: requireEnv("DATABASE_URL"),
 } as const;
 
 export default env;

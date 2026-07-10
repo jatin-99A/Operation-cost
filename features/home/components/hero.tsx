@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { badges, stats } from '../utils';
 import { useBooking } from '@/components/providers/booking-context';
+import Link from 'next/link';
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
     const [count, setCount] = useState(0);
@@ -36,7 +37,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
 }
 
 export default function Hero() {
-    const {open: openBooking} = useBooking();
+    const { open: openBooking } = useBooking();
     return (
         <section
             id="hero"
@@ -133,15 +134,15 @@ export default function Hero() {
                                 Book Free Consultation
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </a>
-                            <a
-                                href="#treatments"
+                            <Link
+                                href="/treatments"
                                 className="group inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold px-6 py-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200"
                             >
                                 <span className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition-colors">
                                     <Play className="w-3 h-3 text-blue-600 ml-0.5" fill="currentColor" />
                                 </span>
                                 Explore Treatments
-                            </a>
+                            </Link>
                         </motion.div>
 
                         {/* Phone */}

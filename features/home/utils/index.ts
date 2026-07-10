@@ -23,8 +23,9 @@ import {
     Wrench,
 } from "lucide-react";
 
+
 export const treatmentsNavLinks = [
-    { name: 'Knee Replacement', href: '#' },
+    { name: 'Knee Replacement', href: '/about' },
     { name: 'Carpal Tunnel Syndrome', href: '#' },
     { name: 'ACL Tear Treatment', href: '#' },
     { name: 'Meniscus Tear Treatment', href: '#' },
@@ -207,7 +208,7 @@ export const testimonials = [
         role: 'Knee Replacement Patient',
         location: 'Gurgaon, Haryana',
         rating: 5,
-        text: "After years of knee pain, I finally got my knee replacement done at OperationCost. The entire process was smooth — from consultation to recovery. The cashless insurance made it stress-free. I'm walking pain-free now!",
+        text: "After years of knee pain, I finally got my knee replacement done at OperationCost. The entire process was smooth from consultation to recovery. The cashless insurance made it stress-free. I'm walking pain-free now!",
     },
     {
         name: 'Sunita Devi',
@@ -293,26 +294,26 @@ export const howItWorksSectionSteps = [
 ];
 
 export const faqs = [
-  {
-    q: 'Is the consultation free?',
-    a: 'Yes, your first consultation with our orthopedic specialists is completely free. You can book an appointment online or call us directly, and our experts will assess your condition and recommend the best treatment plan at no cost.',
-  },
-  {
-    q: 'Do you provide cashless insurance?',
-    a: 'Absolutely. We offer cashless treatment across 100+ insurance providers including Star Health, HDFC ERGO, ICICI Lombard, Care Health, Niva Bupa, and Aditya Birla Health. Our dedicated insurance team handles all paperwork, with approvals typically completed within 30 minutes.',
-  },
-  {
-    q: 'How long does recovery take after knee replacement?',
-    a: 'Recovery timelines vary by individual, but most patients begin walking with support within 1-2 days after surgery. Full recovery typically takes 6-12 weeks with proper physiotherapy. Our team provides dedicated recovery support and physiotherapy guidance throughout your healing journey.',
-  },
-  {
-    q: 'Do you provide post-surgery support?',
-    a: 'Yes, comprehensive post-surgery support is a core part of our care. This includes regular follow-up consultations, personalized physiotherapy plans, pain management guidance, and 24/7 access to our care team for any concerns during your recovery.',
-  },
-  {
-    q: 'Can I book an appointment online?',
-    a: 'Yes, booking an appointment is quick and easy. You can use the "Book Appointment" button on our website, call us directly at +91 88828 92502, or fill out the contact form. Our team will confirm your slot and guide you through the next steps.',
-  },
+    {
+        q: 'Is the consultation free?',
+        a: 'Yes, your first consultation with our orthopedic specialists is completely free. You can book an appointment online or call us directly, and our experts will assess your condition and recommend the best treatment plan at no cost.',
+    },
+    {
+        q: 'Do you provide cashless insurance?',
+        a: 'Absolutely. We offer cashless treatment across 100+ insurance providers including Star Health, HDFC ERGO, ICICI Lombard, Care Health, Niva Bupa, and Aditya Birla Health. Our dedicated insurance team handles all paperwork, with approvals typically completed within 30 minutes.',
+    },
+    {
+        q: 'How long does recovery take after knee replacement?',
+        a: 'Recovery timelines vary by individual, but most patients begin walking with support within 1-2 days after surgery. Full recovery typically takes 6-12 weeks with proper physiotherapy. Our team provides dedicated recovery support and physiotherapy guidance throughout your healing journey.',
+    },
+    {
+        q: 'Do you provide post-surgery support?',
+        a: 'Yes, comprehensive post-surgery support is a core part of our care. This includes regular follow-up consultations, personalized physiotherapy plans, pain management guidance, and 24/7 access to our care team for any concerns during your recovery.',
+    },
+    {
+        q: 'Can I book an appointment online?',
+        a: 'Yes, booking an appointment is quick and easy. You can use the "Book Appointment" button on our website, call us directly at +91 88828 92502, or fill out the contact form. Our team will confirm your slot and guide you through the next steps.',
+    },
 ];
 
 export const commonTreatmentsForFooter = [
@@ -322,4 +323,27 @@ export const commonTreatmentsForFooter = [
     'Meniscus Tear Treatment',
     'Hip Replacement Surgery',
     'Spine Surgery',
+];
+
+export const quickLinks = [
+    {
+        name: "Home",
+        href: "/",
+    },
+    {
+        name: "About",
+        href: "/about",
+    },
+    {
+        name: "Doctors",
+        href: "/doctors",
+    },
+    {
+        name: "Treatments",
+        href: "/treatments",
+    },
+    {
+        name: "Contact",
+        href: "/contact",
+    },
 ];

@@ -6,16 +6,18 @@ import { Menu, X, ChevronDown, Activity } from 'lucide-react';
 import { navLinks } from '../utils/routes';
 import { treatmentsNavLinks } from '../utils';
 import { useBooking } from '@/components/providers/booking-context';
+import Link from 'next/link';
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [megaOpen, setMegaOpen] = useState(false);
     const [mobileAccordion, setMobileAccordion] = useState(false);
-    const [active, setActive] = useState('Home');
     const megaRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const { open: openBooking } = useBooking();
+    const pathname = usePathname();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -113,17 +115,14 @@ export default function Navbar() {
                                                         </div>
                                                         <div className="grid grid-cols-3 gap-1">
                                                             {treatmentsNavLinks.map((t, i) => (
-                                                                <motion.a
+                                                                <Link
                                                                     key={t.name}
                                                                     href={t.href}
-                                                                    initial={{ opacity: 0, y: 6 }}
-                                                                    animate={{ opacity: 1, y: 0 }}
-                                                                    transition={{ delay: i * 0.03, duration: 0.2 }}
                                                                     className="group flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-all duration-150"
                                                                 >
                                                                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:bg-blue-600 transition-colors shrink-0" />
                                                                     {t.name}
-                                                                </motion.a>
+                                                                </Link>
                                                             ))}
                                                         </div>
                                                     </div>
@@ -131,29 +130,28 @@ export default function Navbar() {
                                                         <span className="text-white text-sm font-medium">
                                                             Need help choosing a treatment?
                                                         </span>
-                                                        <a
-                                                            href="#contact"
+                                                        <Link
+                                                            href="/contact"
                                                             className="bg-white text-blue-700 text-xs font-semibold px-4 py-1.5 rounded-full hover:bg-blue-50 transition-colors"
                                                         >
                                                             Get Free Advice
-                                                        </a>
+                                                        </Link>
                                                     </div>
                                                 </motion.div>
                                             )}
                                         </AnimatePresence>
                                     </div>
                                 ) : (
-                                    <a
+                                    <Link
                                         key={link.name}
                                         href={link.href}
-                                        onClick={() => setActive(link.name)}
-                                        className={`nav-link-underline px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200 ${active === link.name
-                                            ? 'text-blue-600 active'
-                                            : 'text-slate-700 hover:text-blue-600'
+                                        className={`nav-link-underline px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200 ${pathname === link.href
+                                            ? "text-blue-600 active"
+                                            : "text-slate-700 hover:text-blue-600"
                                             }`}
                                     >
                                         {link.name}
-                                    </a>
+                                    </Link>
                                 )
                             )}
                         </nav>
@@ -265,7 +263,7 @@ export default function Navbar() {
                                                     >
                                                         <div className="ml-4 mt-1 space-y-0.5">
                                                             {treatmentsNavLinks.map((t) => (
-                                                                <a
+                                                                <Link
                                                                     key={t.name}
                                                                     href={t.href}
                                                                     onClick={() => setMobileOpen(false)}
@@ -273,7 +271,7 @@ export default function Navbar() {
                                                                 >
                                                                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
                                                                     {t.name}
-                                                                </a>
+                                                                </Link>
                                                             ))}
                                                         </div>
                                                     </motion.div>
@@ -281,24 +279,24 @@ export default function Navbar() {
                                             </AnimatePresence>
                                         </div>
                                     ) : (
-                                        <motion.a
+                                        <Link
                                             key={link.name}
                                             href={link.href}
-                                            initial={{ opacity: 0, x: 20 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: i * 0.05 }}
-                                            onClick={() => { setActive(link.name); setMobileOpen(false); }}
-                                            className="flex items-center px-4 py-3 text-sm font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition-all"
+                                            onClick={() => setMobileOpen(false)}
+                                            className={`flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all ${pathname === link.href
+                                                ? "bg-blue-50 text-blue-600"
+                                                : "text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                                                }`}
                                         >
                                             {link.name}
-                                        </motion.a>
+                                        </Link>
                                     )
                                 )}
                             </nav>
 
                             <div className="p-4 mt-2 border-t border-slate-100 space-y-3">
                                 <a
-                                    onClick={() => {setMobileOpen(false); openBooking()}}
+                                    onClick={() => { setMobileOpen(false); openBooking() }}
                                     className="block text-center bg-blue-600 text-white text-sm font-semibold px-5 py-3 rounded-xl hover:bg-blue-700 transition-colors shadow-md shadow-blue-200"
                                 >
                                     Book Appointment

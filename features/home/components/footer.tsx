@@ -5,9 +5,32 @@ import {
     Activity, Phone, Mail, MapPin, ArrowRight
 } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '../utils/svg-components';
-import { commonTreatmentsForFooter as treatments } from "../utils/index"
+import { quickLinks, commonTreatmentsForFooter as treatments } from "../utils/index"
+import clientEnv from '@/lib/client-env';
+import Link from 'next/link';
 
-const quickLinks = ['Home', 'About', 'Doctors', 'Treatments', 'Contact'];
+export const socialLinks = [
+    {
+        icon: FacebookIcon,
+        url: clientEnv.COMPANY_FACEBOOK_URL,
+        label: "Facebook",
+    },
+    {
+        icon: TwitterIcon,
+        url: clientEnv.COMPANY_TWITTER_URL,
+        label: "Twitter",
+    },
+    {
+        icon: InstagramIcon,
+        url: clientEnv.COMPANY_INSTAGRAM_URL,
+        label: "Instagram",
+    },
+    {
+        icon: LinkedinIcon,
+        url: clientEnv.COMPANY_LINKEDIN_URL,
+        label: "LinkedIn",
+    },
+];
 
 
 export default function Footer() {
@@ -71,12 +94,14 @@ export default function Footer() {
                             orthopedic treatments with complete patient care support.
                         </p>
                         <div className="flex gap-2">
-                            {[FacebookIcon, TwitterIcon, InstagramIcon, LinkedinIcon].map((Icon, i) => (
+                            {socialLinks.map(({ icon: Icon, url, label }) => (
                                 <a
-                                    key={i}
-                                    href="#"
-                                    className="w-9 h-9 rounded-lg bg-white/5 hover:bg-blue-600 flex items-center justify-center transition-colors duration-200"
-                                    aria-label="Social link"
+                                    key={label}
+                                    href={url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="cursor-pointer w-9 h-9 rounded-lg bg-white/5 hover:bg-blue-600 flex items-center justify-center transition-colors duration-200"
+                                    aria-label={label}
                                 >
                                     <Icon className="w-4 h-4 text-slate-300" />
                                 </a>
@@ -91,14 +116,14 @@ export default function Footer() {
                         </h4>
                         <ul className="space-y-2.5">
                             {quickLinks.map((link) => (
-                                <li key={link}>
-                                    <a
-                                        href={`#${link.toLowerCase()}`}
+                                <li key={link.name}>
+                                    <Link
+                                        href={link.href}
                                         className="text-sm text-slate-400 hover:text-blue-400 transition-colors inline-flex items-center gap-2 group"
                                     >
                                         <span className="w-0 h-px bg-blue-400 group-hover:w-3 transition-all duration-200" />
-                                        {link}
-                                    </a>
+                                        {link.name}
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -136,7 +161,7 @@ export default function Footer() {
                                     className="flex items-start gap-3 text-sm text-slate-400 hover:text-blue-400 transition-colors"
                                 >
                                     <Phone className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                                    +91 8882892502
+                                    {clientEnv.COMPANY_PHONE_NUMBER}
                                 </a>
                             </li>
                             <li>
@@ -145,14 +170,14 @@ export default function Footer() {
                                     className="flex items-start gap-3 text-sm text-slate-400 hover:text-blue-400 transition-colors"
                                 >
                                     <Mail className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                                    singhraj88828@gmail.com
+                                    {clientEnv.COMPANY_MAIL}
                                 </a>
                             </li>
                             <li>
                                 <div className="flex items-start gap-3 text-sm text-slate-400">
                                     <MapPin className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                                     <span>
-                                        D-17/4 GF, DLF Phase 4, Gurgaon, Haryana - 122002
+                                        {clientEnv.COMPANY_ADDRESS}
                                     </span>
                                 </div>
                             </li>

@@ -6,6 +6,7 @@ import { MessageCircle, Phone, ArrowRight } from 'lucide-react';
 import { SectionTitle } from './section-title';
 import { faqs } from '../utils';
 import FaqItem from './faq-item';
+import Link from 'next/link';
 
 export default function FAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -53,13 +54,13 @@ export default function FAQ() {
                             </p>
                         </div>
                         <div className="flex items-center gap-3">
-                            <a
-                                href="#contact"
+                            <Link
+                                href="/contact"
                                 className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
                             >
                                 Contact Us
                                 <ArrowRight className="w-3.5 h-3.5" />
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </motion.div>

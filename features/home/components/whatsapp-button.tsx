@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 
-const phone = '918882892502';
-const message = "Hello OperationCost, I'd like to know more about your orthopedic treatments and book a consultation.";
-const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+const whatsappUrl = `${process.env.NEXT_PUBLIC_WHATSAPP_URL}?text=${encodeURIComponent(
+    process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE || ""
+)}`;
 
 export default function WhatsAppButton() {
     const [visible, setVisible] = useState(false);

@@ -2,12 +2,15 @@
 
 import { motion } from 'framer-motion';
 import {
-    CalendarCheck, UserRound, Scissors, HeartHandshake, ArrowRight
+    CalendarCheck, ArrowRight
 } from 'lucide-react';
 import { SectionTitle, staggerContainer, cardVariant } from './section-title';
 import { howItWorksSectionSteps } from '../utils';
+import { useBooking } from '@/components/providers/booking-context';
 
 export default function HowItWorks() {
+    const {open} = useBooking();
+
     return (
         <section className="section-padding relative bg-white overflow-hidden">
             <div className="absolute inset-0 pointer-events-none">
@@ -80,8 +83,8 @@ export default function HowItWorks() {
                     className="mt-14 text-center"
                 >
                     <a
-                        href="#contact"
-                        className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-200 hover:shadow-blue-300 transition-all duration-200 hover:-translate-y-0.5"
+                        onClick={open}
+                        className="cursor-pointer inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-200 hover:shadow-blue-300 transition-all duration-200 hover:-translate-y-0.5"
                     >
                         <CalendarCheck className="w-4 h-4" />
                         Start Your Journey Today
